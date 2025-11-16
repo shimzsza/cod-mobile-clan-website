@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clan Members</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <header>
+        <h1>Clan Members</h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="tournaments.html">Tournaments</a></li>
+                <li><a href="leaderboard.html">Leaderboard</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="member-list">
+            <h2>Members</h2>
+            <ul id="members"></ul>
+        </section>
+
+        <section id="registration">
+            <h2>Register New Member</h2>
+            <form id="registration-form">
+                <input type="text" id="member-name" placeholder="Enter your name" required>
+                <input type="text" id="member-gamertag" placeholder="Enter your gamertag" required>
+                <button type="submit">Register</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournaments - Call of Duty Mobile Clan</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="members.html">Members</a></li>
+                <li><a href="tournaments.html">Tournaments</a></li>
+                <li><a href="leaderboard.html">Leaderboard</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <h1>Upcoming Tournaments</h1>
+        <div id="tournament-list">
+            <!-- Tournament events will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Call of Duty Mobile Clan. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/api.js"></script>
+    <script>
+        // Fetch tournament data from the API
+        async function fetchTournaments() {
+            const response = await fetch('/api/tournaments.php');
+            const tournaments = await response.json();
+            const tournamentList = document.getElementById('tournament-list');
+
+            tournaments.forEach(tournament => {
+                const tournamentItem = document.createElement('div');
+                tournamentItem.classList.add('tournament-item');
+                tournamentItem.innerHTML = `
+                    <h2>${tournament.name}</h2>
+                    <p>Date: ${tournament.date}</p>
+                    <p>Location: ${tournament.location}</p>
+                    <p>Description: ${tournament.description}</p>
+                `;
+                tournamentList.appendChild(tournamentItem);
+            });
+        }
+
+        // Call the function to fetch tournaments on page load
+        window.onload = fetchTournaments;
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+@media (max-width: 1200px) {
+    .container {
+        width: 90%;
+        margin: auto;
+    }
+}
+
+@media (max-width: 992px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .navbar a {
+        padding: 10px;
+        text-align: center;
+    }
+
+    .hero {
+        height: 300px;
+        background-size: cover;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        height: 200px;
+    }
+
+    .member-card {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .member-card img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .tournament-card {
+        margin: 10px 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .leaderboard-table {
+        font-size: 14px;
+    }
+}
